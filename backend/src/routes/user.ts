@@ -7,5 +7,5 @@ const router = Router();
 router.use(tokenValidate);
 router.get("/", userController.getUser);
 router.get("/allUsers", isAdmin, userController.getAllUsers);
-
+    
 export default router;

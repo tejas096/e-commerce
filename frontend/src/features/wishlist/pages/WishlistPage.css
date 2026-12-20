@@ -1,0 +1,183 @@
+.veyora-wishlist-main {
+  min-height: 62vh;
+  padding: 30px 24px 88px;
+  background: var(--veyora-ivory);
+}
+
+.veyora-wishlist-content {
+  width: min(100%, 1240px);
+  margin: 0 auto;
+}
+
+.veyora-wishlist-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--veyora-muted);
+  font-size: 12px;
+}
+
+.veyora-wishlist-breadcrumb a:hover { color: var(--veyora-terracotta); }
+
+.veyora-wishlist-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin: 38px 0 32px;
+}
+
+.veyora-wishlist-heading .veyora-eyebrow {
+  margin: 0 0 8px;
+  color: var(--veyora-terracotta);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.veyora-wishlist-heading h1 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -.05em;
+}
+
+.veyora-wishlist-heading p:not(.veyora-eyebrow) {
+  margin: 8px 0 0;
+  color: var(--veyora-muted);
+  font-size: 13px;
+}
+
+.veyora-wishlist-clear,
+.veyora-wishlist-button,
+.veyora-wishlist-card__add {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 18px;
+  border: 1px solid var(--veyora-charcoal);
+  border-radius: 2px;
+  background: var(--veyora-charcoal);
+  color: var(--veyora-white);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.veyora-wishlist-clear {
+  min-height: 38px;
+  border-color: var(--veyora-line);
+  background: transparent;
+  color: var(--veyora-charcoal);
+}
+
+.veyora-wishlist-clear:hover { border-color: var(--veyora-charcoal); }
+.veyora-wishlist-button:hover,
+.veyora-wishlist-card__add:not(:disabled):hover { background: var(--veyora-terracotta); border-color: var(--veyora-terracotta); transform: translateY(-1px); }
+.veyora-wishlist-button--secondary { background: transparent; color: var(--veyora-charcoal); }
+.veyora-wishlist-button--secondary:hover { background: var(--veyora-sand); border-color: var(--veyora-sand); }
+.veyora-wishlist-button:disabled,
+.veyora-wishlist-card__add:disabled { cursor: not-allowed; opacity: .52; transform: none; }
+
+.veyora-wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 20px;
+}
+
+.veyora-wishlist-card { min-width: 0; animation: veyora-wishlist-enter 380ms ease both; }
+.veyora-wishlist-card__image-wrap { position: relative; overflow: hidden; aspect-ratio: 3 / 4; background: var(--veyora-sand); }
+.veyora-wishlist-card__image-link { display: block; width: 100%; height: 100%; }
+.veyora-wishlist-card__image-link img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 420ms ease; }
+.veyora-wishlist-card:hover .veyora-wishlist-card__image-link img { transform: scale(1.025); }
+.veyora-wishlist-card__image-placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: var(--veyora-muted); font-size: 12px; }
+.veyora-wishlist-card__remove {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--veyora-white);
+  color: var(--veyora-charcoal);
+  cursor: pointer;
+  transition: color 160ms ease, transform 160ms ease;
+}
+.veyora-wishlist-card__remove:hover { color: var(--veyora-terracotta); transform: scale(1.05); }
+.veyora-wishlist-card__stock { position: absolute; bottom: 12px; left: 12px; padding: 8px 10px; background: var(--veyora-white); color: var(--veyora-charcoal); font-size: 10px; }
+.veyora-wishlist-card__details { padding-top: 13px; }
+.veyora-wishlist-card__name { display: block; overflow: hidden; color: var(--veyora-charcoal); font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.veyora-wishlist-card__meta { min-height: 30px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 5px; }
+.veyora-wishlist-card__prices { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.veyora-wishlist-card__compare { color: var(--veyora-muted); text-decoration: line-through; }
+.veyora-wishlist-card__rating { color: var(--veyora-muted); font-size: 11px; }
+.veyora-wishlist-card__rating > span { color: var(--veyora-terracotta); }
+.veyora-wishlist-card__add { width: 100%; min-height: 42px; margin-top: 10px; }
+
+.veyora-wishlist-state,
+.veyora-wishlist-empty {
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px;
+  background: var(--veyora-white);
+  text-align: center;
+}
+.veyora-wishlist-state__icon,
+.veyora-wishlist-empty__icon { width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--veyora-line); border-radius: 50%; color: var(--veyora-terracotta); }
+.veyora-wishlist-state h2,
+.veyora-wishlist-empty h2,
+.veyora-wishlist-dialog h2 { margin: 19px 0 0; font-family: "Manrope", sans-serif; font-size: 23px; font-weight: 500; letter-spacing: -.03em; }
+.veyora-wishlist-state p,
+.veyora-wishlist-empty p,
+.veyora-wishlist-dialog p { margin: 9px 0 20px; color: var(--veyora-muted); font-size: 13px; line-height: 1.7; }
+.veyora-wishlist-state__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.veyora-wishlist-empty .veyora-wishlist-button { margin-top: 2px; }
+
+.veyora-wishlist-skeleton { min-width: 0; }
+.veyora-wishlist-skeleton__image { aspect-ratio: 3 / 4; background: linear-gradient(100deg, #e9e5df 20%, #f5f2ed 38%, #e9e5df 56%); background-size: 200% 100%; animation: veyora-wishlist-shimmer 1.4s ease-in-out infinite; }
+.veyora-wishlist-skeleton__line { width: 74%; height: 12px; margin-top: 14px; background: var(--veyora-sand); }
+.veyora-wishlist-skeleton__line--short { width: 42%; height: 10px; margin-top: 9px; }
+.veyora-wishlist-skeleton__button { height: 42px; margin-top: 13px; background: var(--veyora-sand); }
+
+.veyora-wishlist-dialog-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgb(23 23 23 / 42%); animation: veyora-wishlist-fade 160ms ease both; }
+.veyora-wishlist-dialog { width: min(100%, 430px); padding: 30px; background: var(--veyora-white); text-align: center; box-shadow: 0 16px 60px rgb(23 23 23 / 12%); }
+.veyora-wishlist-dialog__actions { display: flex; justify-content: center; gap: 10px; }
+
+@keyframes veyora-wishlist-shimmer { to { background-position: -200% 0; } }
+@keyframes veyora-wishlist-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes veyora-wishlist-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 900px) {
+  .veyora-wishlist-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 16px; }
+}
+
+@media (max-width: 600px) {
+  .veyora-wishlist-main { padding: 24px 18px 60px; }
+  .veyora-wishlist-heading { align-items: start; margin: 30px 0 24px; }
+  .veyora-wishlist-heading h1 { font-size: 35px; }
+  .veyora-wishlist-clear { padding: 0 10px; font-size: 11px; }
+  .veyora-wishlist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .veyora-wishlist-card__remove { top: 8px; right: 8px; width: 34px; height: 34px; }
+  .veyora-wishlist-card__name { font-size: 12px; }
+  .veyora-wishlist-card__meta { align-items: start; flex-direction: column; gap: 4px; }
+  .veyora-wishlist-card__add { min-height: 40px; font-size: 11px; }
+  .veyora-wishlist-state, .veyora-wishlist-empty { min-height: 300px; }
+  .veyora-wishlist-dialog { padding: 26px 18px; }
+  .veyora-wishlist-dialog__actions { flex-direction: column-reverse; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veyora-wishlist-page *, .veyora-wishlist-page *::before, .veyora-wishlist-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

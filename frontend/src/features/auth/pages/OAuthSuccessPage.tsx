@@ -17,7 +17,7 @@ export function OAuthSuccessPage() {
   const logoutMutation = useLogoutMutation();
 
   useEffect(() => {
-    document.title = "Google Sign-In Complete — Atelier Storefront";
+    document.title = "Google Sign-In Complete — veyora.";
     setOAuthAuthenticated(true);
   }, [setOAuthAuthenticated]);
 
