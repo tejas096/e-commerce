@@ -16,7 +16,7 @@ export function ForgotPasswordPage() {
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = "Forgot Password — Atelier Storefront";
+    document.title = "Forgot Password — veyora.";
   }, []);
 
   const {

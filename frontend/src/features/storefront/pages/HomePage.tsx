@@ -1,149 +1,146 @@
 import { useEffect } from "react";
-import { LogOut, ShieldCheck } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
-import { AlertBanner } from "../../../components/ui/AlertBanner";
-import { Button } from "../../../components/ui/Button";
-import { useLogoutMutation } from "../../auth/hooks/useAuthMutations";
-import { useAuthStore } from "../../auth/stores/auth.store";
+import { ArrowDown, Camera, Globe, Mail } from "lucide-react";
+import { ProductCollectionSection } from "../components/ProductCollectionSection";
+import { StorefrontFooter } from "../components/StorefrontFooter";
+import { StorefrontHeader } from "../components/StorefrontHeader";
+import "./HomePage.css";
 
-/**
- * Minimal Atelier storefront landing route providing navigation to the auth routes
- * and session logout without inventing unimplemented catalog/product APIs.
- */
+const HERO_IMAGE =
+  "https://lh3.googleusercontent.com/aida/ALJJyrC7ex2d3rVlYOq4o7uAEiJPebj2uDretc84W0eM51MWxTRHO7CX2YT95ihlHpJSghQB4ieApA18chSsOtSdZl5FdW6vNVa_kupHaVeLc6P3b0nk26Tk9NQNDuneLK7ddYmYP8jNMY84IV1NRz8-5ovi3Gsw5f3G_4C6V7qMQZE67hdvM5ayOWidWfibKqGwcQ83X3Uw1F-QzB0uDDx9oO8LkqaSAnl-at46wKYknb-3Rhk_Y9l_uhhykM7gQH8";
+
+// Add the real href values here when Veyora's contact channels are ready.
+interface ContactChannel {
+  label: string;
+  description: string;
+  href: string | null;
+  Icon: typeof Camera;
+}
+
+const contactChannels: ContactChannel[] = [
+  { label: "Instagram", description: "Follow Veyora", href: null, Icon: Camera },
+  { label: "Email", description: "Send us an email", href: null, Icon: Mail },
+  { label: "Other channels", description: "More ways to connect", href: null, Icon: Globe },
+];
+
 export function HomePage() {
-  const navigate = useNavigate();
-  const user = useAuthStore((state) => state.user);
-  const oauthAuthenticated = useAuthStore((state) => state.oauthAuthenticated);
-  const logoutMutation = useLogoutMutation();
-
   useEffect(() => {
-    document.title = "Atelier Storefront";
+    document.title = "veyora. — Contemporary Indian Kurtis";
   }, []);
 
-  const isAuthenticated = Boolean(user || oauthAuthenticated);
-
-  const handleLogout = async () => {
-    try {
-      await logoutMutation.mutateAsync();
-      navigate("/login");
-    } catch {
-      if (
-        !useAuthStore.getState().user &&
-        !useAuthStore.getState().oauthAuthenticated
-      ) {
-        navigate("/login");
-      }
-    }
-  };
-
   return (
-    <div className="min-h-screen flex flex-col bg-surface-secondary text-on-surface font-body antialiased">
-      <header className="bg-surface border-b border-border-default">
-        <div className="max-w-[1440px] mx-auto px-4 md:px-12 h-14 md:h-20 flex items-center justify-between gap-4">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1 md:gap-2 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
-          >
-            <span className="inline-flex items-center justify-center w-7 h-7 md:w-8 md:h-8 rounded bg-primary text-on-primary font-display text-title-sm">
-              A
-            </span>
-            <span className="font-display text-title-md md:text-title-lg tracking-tight uppercase">
-              Atelier
-            </span>
-          </Link>
+    <div className="veyora-homepage" id="top">
+      <StorefrontHeader activePage="home" />
 
-          <nav aria-label="Account navigation" className="flex items-center gap-4">
-            {isAuthenticated ? (
-              <button
-                type="button"
-                disabled={logoutMutation.isPending}
-                onClick={handleLogout}
-                className="inline-flex items-center gap-1 font-label text-label-md md:text-label-lg text-on-surface hover:text-accent cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm transition-colors duration-state-change"
-              >
-                <LogOut className="w-4 h-4" aria-hidden="true" />
-                <span>
-                  {logoutMutation.isPending ? "Signing out..." : "Sign Out"}
-                </span>
-              </button>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="font-label text-label-md md:text-label-lg text-on-surface-secondary hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm transition-colors duration-state-change"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  to="/signup"
-                  className="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md md:text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change"
-                >
-                  Create Account
-                </Link>
-              </>
-            )}
-          </nav>
-        </div>
-      </header>
-
-      <main className="flex-1 flex items-center justify-center px-4 py-16">
-        <section className="w-full max-w-lg bg-surface border border-border-default rounded p-6 md:p-12 flex flex-col gap-6">
-          <div>
-            <p className="font-label text-label-sm uppercase text-accent mb-1">
-              Customer Authentication
+      <main>
+        <section className="veyora-hero" aria-labelledby="hero-title">
+          <img
+            className="veyora-hero__image"
+            src={HERO_IMAGE}
+            alt="Indian woman wearing a contemporary kurti in soft natural light"
+            fetchPriority="high"
+          />
+          <div className="veyora-hero__scrim" aria-hidden="true" />
+          <div className="veyora-hero__content">
+            <p className="veyora-eyebrow">A considered take on everyday dressing</p>
+            <h1 id="hero-title">Quiet silhouettes in breathable weaves</h1>
+            <p className="veyora-hero__copy">
+              Contemporary Indian kurtis, made for ease through every part of your day.
             </p>
-            <h1 className="font-headline text-headline-md md:text-headline-lg text-on-surface mb-1">
-              Atelier Storefront
-            </h1>
-            <p className="font-body text-body-md text-on-surface-secondary">
-              Authentication flows are connected to the verified backend auth
-              routes. Storefront catalog pages will appear here once catalog
-              APIs are available.
+            <a className="veyora-button" href="#latest-arrivals">
+              Shop the collection
+              <ArrowDown size={17} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+
+        <div className="veyora-shop" id="shop">
+          <ProductCollectionSection
+            id="latest-arrivals"
+            title="Latest Arrivals"
+            description="Newly introduced silhouettes from the current season."
+            collection="new-arrivals"
+          />
+          <ProductCollectionSection
+            id="trending"
+            title="Trending"
+            description="Pieces finding their way into everyday wardrobes."
+            collection="trending"
+          />
+          <ProductCollectionSection
+            id="top-sales"
+            title="Top Sales"
+            description="The most requested pieces in the collection."
+            collection="top-sales"
+          />
+        </div>
+
+        <section className="veyora-about" id="about" aria-labelledby="about-title">
+          <div className="veyora-about__intro">
+            <h2 className="veyora-section-title" id="about-title">About veyora.</h2>
+            <p>
+              Rooted in contemporary Indian dressing, veyora. focuses on breathable
+              natural weaves, measured proportions, and quiet everyday silhouettes.
             </p>
           </div>
+          <div className="veyora-about__principles">
+            <article>
+              <span className="veyora-about__number" aria-hidden="true">01</span>
+              <h3>Breathable weaves</h3>
+              <p>Cotton, linen, and mulmul textiles chosen for warm climates.</p>
+            </article>
+            <article>
+              <span className="veyora-about__number" aria-hidden="true">02</span>
+              <h3>Quiet silhouettes</h3>
+              <p>Clean necklines and relaxed tailoring for everyday wear.</p>
+            </article>
+            <article>
+              <span className="veyora-about__number" aria-hidden="true">03</span>
+              <h3>Restrained palette</h3>
+              <p>Earth-led shades that sit easily alongside the pieces you own.</p>
+            </article>
+          </div>
+        </section>
 
-          {user ? (
-            <AlertBanner variant="success" title={`Signed in as ${user.name}`}>
-              <p>
-                {user.email} · Role: {user.role}
-              </p>
-            </AlertBanner>
-          ) : oauthAuthenticated ? (
-            <AlertBanner variant="success" title="Google OAuth session active">
-              Signed in via Google OAuth cookie.
-            </AlertBanner>
-          ) : (
-            <div className="p-4 rounded bg-surface-secondary border border-border-default flex items-start gap-2">
-              <ShieldCheck
-                className="w-[18px] h-[18px] text-accent shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <p className="font-body text-body-sm text-on-surface-secondary">
-                Sign in or create an account to receive an HTTP-only session
-                cookie from the backend.
-              </p>
-            </div>
-          )}
+        <section className="veyora-contact" id="contact" aria-labelledby="contact-title">
+          <div className="veyora-contact__intro">
+            <p className="veyora-eyebrow">Stay connected</p>
+            <h2 className="veyora-section-title" id="contact-title">Contact</h2>
+            <p>Questions about sizing, orders, or new arrivals? Find the right way to reach us below.</p>
+          </div>
+          <div className="veyora-contact__channels">
+            {contactChannels.map(({ label, description, href, Icon }) => {
+              const content = (
+                <>
+                  <span className="veyora-contact__icon"><Icon size={19} aria-hidden="true" /></span>
+                  <span className="veyora-contact__label">{label}</span>
+                  <span className="veyora-contact__description">{description}</span>
+                  <span className="veyora-contact__status">
+                    {href ? "Open link" : "Link coming soon"}
+                  </span>
+                </>
+              );
 
-          <div className="flex flex-col sm:flex-row gap-2">
-            {isAuthenticated ? (
-              <Button
-                variant="secondary"
-                isLoading={logoutMutation.isPending}
-                onClick={handleLogout}
-              >
-                {logoutMutation.isPending ? "Signing out..." : "Sign Out"}
-              </Button>
-            ) : (
-              <>
-                <Button onClick={() => navigate("/login")}>Sign In</Button>
-                <Button variant="secondary" onClick={() => navigate("/signup")}>
-                  Create Account
-                </Button>
-              </>
-            )}
+              return href ? (
+                <a
+                  className="veyora-contact__channel"
+                  href={href}
+                  key={label}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel={href.startsWith("http") ? "noreferrer" : undefined}
+                >
+                  {content}
+                </a>
+              ) : (
+                <div className="veyora-contact__channel is-unavailable" key={label}>
+                  {content}
+                </div>
+              );
+            })}
           </div>
         </section>
       </main>
+
+      <StorefrontFooter />
     </div>
   );
 }

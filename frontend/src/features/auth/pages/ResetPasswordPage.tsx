@@ -17,7 +17,7 @@ export function ResetPasswordPage() {
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
 
   useEffect(() => {
-    document.title = "Reset Password — Atelier Storefront";
+    document.title = "Reset Password — veyora.";
   }, []);
 
   const {
@@ -50,7 +50,7 @@ export function ResetPasswordPage() {
               Reset Password
             </h1>
             <p className="font-body text-body-md text-on-surface-secondary">
-              Choose a strong new password for your Atelier account.
+              Choose a strong new password for your veyora. account.
             </p>
           </div>
 

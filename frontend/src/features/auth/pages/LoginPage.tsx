@@ -23,7 +23,7 @@ export function LoginPage() {
   const loginMutation = useLoginMutation();
 
   useEffect(() => {
-    document.title = "Sign In — Atelier Storefront";
+    document.title = "Sign In — veyora.";
   }, []);
 
   const {
@@ -128,7 +128,7 @@ export function LoginPage() {
 
         <div className="mt-8 pt-6 border-t border-border-default text-center">
           <p className="font-body text-body-md text-on-surface-secondary">
-            New to Atelier?
+            New to veyora?
             <Link
               to="/signup"
               className="font-label text-label-lg text-on-surface underline underline-offset-4 hover:text-accent ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm transition-colors duration-state-change"

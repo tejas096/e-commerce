@@ -19,11 +19,11 @@ export function AuthLayout({ children }: AuthLayoutProps) {
             to="/"
             className="inline-flex items-center gap-1 md:gap-2 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
           >
-            <span className="inline-flex items-center justify-center w-7 h-7 md:w-8 md:h-8 rounded bg-primary text-on-primary font-display text-title-sm">
-              A
+              <span className="inline-flex items-center justify-center w-7 h-7 md:w-8 md:h-8 rounded bg-primary text-on-primary font-display text-title-sm">
+              V
             </span>
             <span className="font-display text-title-md md:text-title-lg tracking-tight uppercase">
-              Atelier
+              veyora.
             </span>
           </Link>
 
@@ -46,7 +46,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
 
       <footer className="hidden md:block py-6 px-12 text-center">
         <p className="font-body text-body-sm text-on-surface-secondary">
-          © 2026 Atelier Storefront Template. Secure customer authentication.
+          © 2026 veyora. Secure customer authentication.
         </p>
       </footer>
     </div>

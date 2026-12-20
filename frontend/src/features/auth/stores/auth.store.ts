@@ -9,11 +9,7 @@ interface AuthState {
   clearSession: () => void;
 }
 
-/**
- * Client-side auth UI state.
- * Note: The backend currently has no current-user lookup endpoint (`GET /api/auth/me`),
- * so `user` reflects the most recent verified login/signup response in this session.
- */
+/** Client-side auth UI state populated by auth responses and GET /api/user. */
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   oauthAuthenticated: false,

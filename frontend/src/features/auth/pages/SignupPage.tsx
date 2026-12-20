@@ -29,7 +29,7 @@ export function SignupPage() {
   const signupMutation = useSignupMutation();
 
   useEffect(() => {
-    document.title = "Create Account — Atelier Storefront";
+    document.title = "Create Account — veyora.";
   }, []);
 
   const {
