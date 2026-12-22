@@ -11,9 +11,9 @@ export const API_ORIGIN: string =
 export const apiClient = axios.create({
   baseURL: `${API_ORIGIN}/api`,
   withCredentials: true,
-  headers: {
-    "Content-Type": "application/json",
-  },
+  headers:{
+    "Content-Type":"application/json"
+  }
 });
 
 export interface BackendValidationIssue {

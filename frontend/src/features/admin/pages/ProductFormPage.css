@@ -1,0 +1,100 @@
+.veyora-admin-form-main { width: min(100% - 48px, 1040px); margin: 0 auto; padding: 28px 0 72px; }
+.veyora-admin-form-heading { margin: 34px 0 24px; }
+.veyora-admin-form-heading h1 { margin: 0; color: #171717; font-family: "Manrope", sans-serif; font-size: clamp(32px, 4vw, 42px); font-weight: 600; letter-spacing: -.055em; line-height: 1.12; }
+.veyora-admin-form-heading > p:last-child { margin: 9px 0 0; color: #5e5e5e; font-size: 13px; line-height: 1.6; }
+.veyora-admin-product-form { display: grid; gap: 16px; }
+.veyora-admin-form-section { padding: 24px; border: 1px solid #e5e5e5; border-radius: 4px; background: #fff; }
+.veyora-admin-form-section__heading { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #e5e5e5; }
+.veyora-admin-form-section__heading h2 { margin: 0; color: #171717; font-family: "Manrope", sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+.veyora-admin-form-section__heading p { margin: 5px 0 0; color: #737373; font-size: 11px; line-height: 1.5; }
+.veyora-admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 16px; }
+.veyora-admin-form-grid--pricing { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.veyora-admin-form-field { min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.veyora-admin-form-field--wide { grid-column: 1 / -1; }
+.veyora-admin-form-field > label, .veyora-admin-option-field > label, .veyora-admin-option-field legend { padding: 0; color: #171717; font-size: 11px; font-weight: 500; }
+.veyora-admin-form-field > label span, .veyora-admin-option-field > label span, .veyora-admin-option-field legend span { color: #8b6b4a; }
+.veyora-admin-form-field input, .veyora-admin-form-field textarea, .veyora-admin-chip-input input, .veyora-admin-spec-row input { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid #e5e5e5; border-radius: 2px; outline: none; background: #fff; color: #171717; font-family: "Inter", sans-serif; font-size: 12px; transition: border-color 150ms ease; }
+.veyora-admin-form-field textarea { min-height: 116px; resize: vertical; line-height: 1.6; }
+.veyora-admin-form-field input:focus, .veyora-admin-form-field textarea:focus, .veyora-admin-chip-input input:focus, .veyora-admin-spec-row input:focus { border-color: #8b6b4a; }
+.veyora-admin-field-hint { color: #737373; font-size: 10px; line-height: 1.45; }
+.veyora-admin-field-hint-inline { margin-left: 5px; color: #737373; font-size: 10px; font-weight: 400; }
+.veyora-admin-field-error { color: #9f3939; font-size: 10px; line-height: 1.45; }
+.veyora-admin-option-field { min-width: 0; margin: 0; padding: 0; border: 0; }
+.veyora-admin-option-field legend { margin-bottom: 10px; }
+.veyora-admin-size-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.veyora-admin-size-options label { position: relative; cursor: pointer; }
+.veyora-admin-size-options input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); }
+.veyora-admin-size-options span { min-width: 41px; height: 38px; display: grid; place-items: center; padding: 0 8px; border: 1px solid #e5e5e5; border-radius: 2px; color: #5e5e5e; font-size: 10px; transition: border-color 150ms ease, background 150ms ease, color 150ms ease; }
+.veyora-admin-size-options label.is-selected span { border-color: #8b6b4a; background: #8b6b4a; color: #fff; }
+.veyora-admin-size-options input:focus-visible + span { outline: 2px solid #8b6b4a; outline-offset: 3px; }
+.veyora-admin-chip-input { display: flex; gap: 7px; }
+.veyora-admin-chip-input input { flex: 1; }
+.veyora-admin-chip-input button { width: 42px; min-height: 42px; display: grid; place-items: center; border: 1px solid #e5e5e5; border-radius: 2px; background: #fff; color: #171717; cursor: pointer; }
+.veyora-admin-chip-input button:hover { border-color: #8b6b4a; color: #8b6b4a; }
+.veyora-admin-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.veyora-admin-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid #e5e5e5; border-radius: 2px; background: #f7f7f7; color: #5e5e5e; font-size: 10px; }
+.veyora-admin-chip button { width: 15px; height: 15px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #737373; cursor: pointer; }
+.veyora-admin-chip button:hover { color: #9f3939; }
+.veyora-admin-spec-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.veyora-admin-spec-heading > label { color: #171717; font-size: 11px; font-weight: 500; }
+.veyora-admin-spec-heading > button { min-height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 9px; border: 1px solid #e5e5e5; border-radius: 2px; background: #fff; color: #171717; cursor: pointer; font-size: 10px; }
+.veyora-admin-spec-heading > button:hover { border-color: #8b6b4a; color: #8b6b4a; }
+.veyora-admin-spec-rows { display: grid; gap: 8px; }
+.veyora-admin-spec-row { display: grid; grid-template-columns: 1fr 1fr 38px; gap: 8px; }
+.veyora-admin-spec-row input { min-height: 38px; }
+.veyora-admin-spec-row > button { display: grid; place-items: center; border: 1px solid #e5e5e5; border-radius: 2px; background: #fff; color: #737373; cursor: pointer; }
+.veyora-admin-spec-row > button:hover { border-color: #9f3939; color: #9f3939; }
+.veyora-admin-existing-images, .veyora-admin-selected-images { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.veyora-admin-existing-images img, .veyora-admin-image-preview img { width: 74px; height: 94px; object-fit: cover; background: #eee9e2; }
+.veyora-admin-image-preview { width: 112px; position: relative; display: grid; justify-items: center; gap: 4px; }
+.veyora-admin-image-preview img { width: 74px; }
+.veyora-admin-image-preview > span { width: 100%; overflow: hidden; color: #5e5e5e; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+.veyora-admin-image-preview > button { position: absolute; top: -5px; right: 13px; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid #e5e5e5; border-radius: 50%; background: #fff; color: #171717; cursor: pointer; }
+.veyora-admin-image-dropzone { min-height: 142px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px; border: 1px dashed #d6d1ca; border-radius: 3px; background: #f7f7f7; color: #8b6b4a; cursor: pointer; text-align: center; transition: border-color 150ms ease, background 150ms ease; }
+.veyora-admin-image-dropzone:hover { border-color: #8b6b4a; background: #fbfaf8; }
+.veyora-admin-image-dropzone > span { color: #171717; font-size: 12px; font-weight: 500; }
+.veyora-admin-image-dropzone small { color: #737373; font-size: 10px; }
+.veyora-admin-image-dropzone input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); }
+.veyora-admin-form-error { margin: 0; padding: 11px 13px; border: 1px solid #f0d0d0; border-radius: 2px; background: #fef2f2; color: #7f1d1d; font-size: 11px; line-height: 1.5; }
+.veyora-admin-form-actions { display: flex; justify-content: flex-end; gap: 9px; padding-top: 4px; }
+.veyora-admin-form-cancel { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; padding: 0 17px; border: 1px solid #e5e5e5; border-radius: 2px; background: #fff; color: #171717 !important; font-size: 11px; }
+.veyora-admin-form-cancel:hover { border-color: #171717; }
+.veyora-admin-form-actions .veyora-admin-primary-button { min-width: 142px; }
+.veyora-admin-primary-button:disabled { cursor: wait; opacity: .65; }
+.veyora-admin-spinner { animation: veyora-admin-spin .8s linear infinite; }
+.veyora-admin-form-state { min-height: 55vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; }
+.veyora-admin-form-state h1 { margin: 0; color: #171717; font-family: "Manrope", sans-serif; font-size: 26px; font-weight: 500; }
+.veyora-admin-form-state p { margin: 0 0 7px; color: #5e5e5e; font-size: 12px; }
+.veyora-admin-form-state .veyora-admin-form-cancel { min-height: 38px; }
+.veyora-admin-nav { gap: 20px; }
+.veyora-admin-nav a { height: 100%; display: flex; align-items: center; padding: 2px 3px 0; border-bottom: 2px solid transparent; color: #5e5e5e; font-size: 13px; font-weight: 500; }
+.veyora-admin-nav a[aria-current="page"] { border-bottom-color: #8b6b4a; color: #171717; }
+
+@keyframes veyora-admin-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 720px) {
+  .veyora-admin-form-main { width: min(100% - 32px, 1040px); padding: 22px 0 52px; }
+  .veyora-admin-form-heading { margin: 28px 0 20px; }
+  .veyora-admin-form-heading h1 { font-size: 32px; }
+  .veyora-admin-form-heading > p:last-child { font-size: 11px; }
+  .veyora-admin-product-form { gap: 12px; }
+  .veyora-admin-form-section { padding: 17px 14px; }
+  .veyora-admin-form-section__heading { margin-bottom: 16px; }
+  .veyora-admin-form-section__heading h2 { font-size: 17px; }
+  .veyora-admin-form-section__heading p { font-size: 10px; }
+  .veyora-admin-form-grid, .veyora-admin-form-grid--pricing { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .veyora-admin-form-field--wide { grid-column: auto; }
+  .veyora-admin-form-field input, .veyora-admin-form-field textarea, .veyora-admin-chip-input input { min-height: 44px; }
+  .veyora-admin-form-field textarea { min-height: 116px; }
+  .veyora-admin-size-options { gap: 6px; }
+  .veyora-admin-size-options span { min-width: 38px; height: 36px; }
+  .veyora-admin-spec-row { grid-template-columns: 1fr 1fr 36px; gap: 6px; }
+  .veyora-admin-spec-row input { padding: 8px; }
+  .veyora-admin-image-dropzone { min-height: 126px; }
+  .veyora-admin-form-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .veyora-admin-form-actions > * { width: 100%; min-width: 0 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veyora-admin-form-page *, .veyora-admin-form-page *::before, .veyora-admin-form-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

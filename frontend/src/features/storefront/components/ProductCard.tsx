@@ -46,7 +46,7 @@ export function ProductCard({ product }: ProductCardProps) {
           ) : (
             <div className="veyora-product-card__image-fallback">
               <Shirt size={30} strokeWidth={1.25} aria-hidden="true" />
-              <span>Portrait image (3:4)</span>
+              <span>Image unavailable</span>
             </div>
           )}
         </Link>

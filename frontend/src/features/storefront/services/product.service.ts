@@ -9,6 +9,7 @@ import type {
 } from "../types/product.types";
 
 const HOMEPAGE_PRODUCT_LIMIT = 4;
+const SHOP_PRODUCT_LIMIT = 50;
 
 /** Read-only storefront requests for the product collections shown on Home. */
 export const productService = {
@@ -19,6 +20,13 @@ export const productService = {
       params: { type, limit: HOMEPAGE_PRODUCT_LIMIT },
     });
 
+    return response.data.data;
+  },
+
+  getAll: async (): Promise<Product[]> => {
+    const response = await apiClient.get<ProductListResponse>("/products", {
+      params: { type: "all", limit: SHOP_PRODUCT_LIMIT },
+    });
     return response.data.data;
   },
 

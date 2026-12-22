@@ -7,9 +7,9 @@ const homeLinks = [
 ];
 
 const exploreLinks = [
-  { label: "Home", href: "/#top" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function StorefrontFooter() {
@@ -24,18 +24,18 @@ export function StorefrontFooter() {
       <div className="veyora-footer__column">
         <h2 className="veyora-footer__heading">Shop</h2>
         {homeLinks.map((item) => (
-          <a key={item.label} href={item.href}>{item.label}</a>
+          <Link key={item.label} to={item.href}>{item.label}</Link>
         ))}
       </div>
       <div className="veyora-footer__column">
         <h2 className="veyora-footer__heading">Explore</h2>
         {exploreLinks.map((item) => (
-          <a key={item.label} href={item.href}>{item.label}</a>
+          <Link key={item.label} to={item.href}>{item.label}</Link>
         ))}
       </div>
       <div className="veyora-footer__column">
         <h2 className="veyora-footer__heading">Connect</h2>
-        <p>Instagram and support details will be added here.</p>
+        <Link to="/contact">Get in touch with our team</Link>
       </div>
       <div className="veyora-footer__bottom">
         <p>© {new Date().getFullYear()} veyora. All rights reserved.</p>
