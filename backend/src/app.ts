@@ -8,7 +8,7 @@ import { HandleError } from "./middlewares/HandleError";
 import auth from "./routes/auth";
 import user from "./routes/user";
 import products from "./routes/product";
-// import review from "./routes/review.routes";
+import wishlist from "./routes/wishlist";
 import passport from "passport";
 import "./config/passport";
 import { apiLimiter } from "./middlewares/rateLimiter";
@@ -32,6 +32,7 @@ app.use("/api", apiLimiter);
 app.use("/api/auth", auth);
 app.use("/api/user", user);
 app.use("/api/products", products);
+app.use("/api/wishlist", wishlist);
 // app.use("/api/guide", guide);
 // app.use("/api/review", review);
 
