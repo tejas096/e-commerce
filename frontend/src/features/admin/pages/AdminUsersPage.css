@@ -1,0 +1,33 @@
+.veyora-admin-users-page .veyora-admin-nav { gap: 20px; }
+.veyora-admin-users-page .veyora-admin-nav a,
+.veyora-admin-users-page .veyora-admin-nav span { display: flex; height: 100%; align-items: center; padding: 2px 3px 0; border-bottom: 2px solid transparent; color: #5e5e5e; font-size: 13px; font-weight: 500; }
+.veyora-admin-users-page .veyora-admin-nav a:hover { color: #171717; }
+.veyora-admin-users-page .veyora-admin-nav span[aria-current="page"] { border-bottom-color: #8b6b4a; color: #171717; }
+.veyora-admin-users-table th:last-child,
+.veyora-admin-users-table td:last-child { text-align: right; }
+.veyora-admin-customer-identity { display: flex; min-width: 170px; align-items: center; gap: 11px; }
+.veyora-admin-customer-identity > span { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; background: #eee9e2; color: #8b6b4a; }
+.veyora-admin-customer-identity strong { font-size: 12px; font-weight: 500; }
+.veyora-admin-customer-link { color: #5e5e5e !important; text-decoration: underline !important; text-decoration-color: #d5cec5 !important; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.veyora-admin-customer-link:hover { color: #8b6b4a !important; text-decoration-color: currentColor !important; }
+.veyora-admin-cart-count { display: inline-grid; min-width: 29px; height: 27px; padding: 0 7px; place-items: center; border-radius: 2px; background: #f1f0ed; color: #5e5e5e; font-size: 11px; font-variant-numeric: tabular-nums; }
+.veyora-admin-users-loading { display: grid; gap: 1px; padding: 1px 0; background: #f0efed; }
+.veyora-admin-users-loading span { height: 72px; background: linear-gradient(100deg,#fff 25%,#f7f5f2 42%,#fff 60%); background-size: 200% 100%; animation: veyora-admin-shimmer 1.4s ease-in-out infinite; }
+.veyora-admin-mobile-customers { gap: 11px; padding: 12px; }
+.veyora-admin-customer-card { padding: 14px; border: 1px solid #e5e5e5; border-radius: 3px; background: #fff; }
+.veyora-admin-customer-card dl { display: grid; gap: 11px; margin: 13px 0 0; padding-top: 12px; border-top: 1px solid #f0efed; }
+.veyora-admin-customer-card dl div { display: grid; grid-template-columns: 86px minmax(0,1fr); gap: 12px; align-items: baseline; }
+.veyora-admin-customer-card dt { color: #737373; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
+.veyora-admin-customer-card dd { min-width: 0; margin: 0; color: #5e5e5e; font-size: 11px; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .veyora-admin-users-page .veyora-admin-header__inner { grid-template-columns: 1fr auto; }
+  .veyora-admin-users-page .veyora-admin-nav { display: flex; order: 3; grid-column: 1 / -1; height: 42px; border-top: 1px solid #f0efed; }
+  .veyora-admin-users-page .veyora-admin-header__inner { padding-top: 8px; }
+  .veyora-admin-users-page .veyora-admin-nav a,
+  .veyora-admin-users-page .veyora-admin-nav span { font-size: 11px; }
+}
+@media (max-width: 650px) {
+  .veyora-admin-mobile-customers { padding: 0; }
+  .veyora-admin-customer-identity > span { width: 34px; height: 34px; }
+  .veyora-admin-customer-identity strong { font-size: 11px; }
+}

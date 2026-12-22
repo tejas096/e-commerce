@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { ArrowDown, Camera, Globe, Mail } from "lucide-react";
+import { ArrowDown, Leaf, Shirt, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import { ProductCollectionSection } from "../components/ProductCollectionSection";
 import { StorefrontFooter } from "../components/StorefrontFooter";
 import { StorefrontHeader } from "../components/StorefrontHeader";
@@ -7,20 +8,6 @@ import "./HomePage.css";
 
 const HERO_IMAGE =
   "https://lh3.googleusercontent.com/aida/ALJJyrC7ex2d3rVlYOq4o7uAEiJPebj2uDretc84W0eM51MWxTRHO7CX2YT95ihlHpJSghQB4ieApA18chSsOtSdZl5FdW6vNVa_kupHaVeLc6P3b0nk26Tk9NQNDuneLK7ddYmYP8jNMY84IV1NRz8-5ovi3Gsw5f3G_4C6V7qMQZE67hdvM5ayOWidWfibKqGwcQ83X3Uw1F-QzB0uDDx9oO8LkqaSAnl-at46wKYknb-3Rhk_Y9l_uhhykM7gQH8";
-
-// Add the real href values here when Veyora's contact channels are ready.
-interface ContactChannel {
-  label: string;
-  description: string;
-  href: string | null;
-  Icon: typeof Camera;
-}
-
-const contactChannels: ContactChannel[] = [
-  { label: "Instagram", description: "Follow Veyora", href: null, Icon: Camera },
-  { label: "Email", description: "Send us an email", href: null, Icon: Mail },
-  { label: "Other channels", description: "More ways to connect", href: null, Icon: Globe },
-];
 
 export function HomePage() {
   useEffect(() => {
@@ -74,68 +61,16 @@ export function HomePage() {
           />
         </div>
 
-        <section className="veyora-about" id="about" aria-labelledby="about-title">
-          <div className="veyora-about__intro">
-            <h2 className="veyora-section-title" id="about-title">About veyora.</h2>
-            <p>
-              Rooted in contemporary Indian dressing, veyora. focuses on breathable
-              natural weaves, measured proportions, and quiet everyday silhouettes.
-            </p>
+        <section className="veyora-home-promise" aria-label="The Veyora approach">
+          <div className="veyora-home-promise__intro">
+            <p className="veyora-eyebrow">The Veyora edit</p>
+            <h2>Pieces that feel like you, every day.</h2>
+            <Link to="/shop">Explore the collection <span aria-hidden="true">→</span></Link>
           </div>
-          <div className="veyora-about__principles">
-            <article>
-              <span className="veyora-about__number" aria-hidden="true">01</span>
-              <h3>Breathable weaves</h3>
-              <p>Cotton, linen, and mulmul textiles chosen for warm climates.</p>
-            </article>
-            <article>
-              <span className="veyora-about__number" aria-hidden="true">02</span>
-              <h3>Quiet silhouettes</h3>
-              <p>Clean necklines and relaxed tailoring for everyday wear.</p>
-            </article>
-            <article>
-              <span className="veyora-about__number" aria-hidden="true">03</span>
-              <h3>Restrained palette</h3>
-              <p>Earth-led shades that sit easily alongside the pieces you own.</p>
-            </article>
-          </div>
-        </section>
-
-        <section className="veyora-contact" id="contact" aria-labelledby="contact-title">
-          <div className="veyora-contact__intro">
-            <p className="veyora-eyebrow">Stay connected</p>
-            <h2 className="veyora-section-title" id="contact-title">Contact</h2>
-            <p>Questions about sizing, orders, or new arrivals? Find the right way to reach us below.</p>
-          </div>
-          <div className="veyora-contact__channels">
-            {contactChannels.map(({ label, description, href, Icon }) => {
-              const content = (
-                <>
-                  <span className="veyora-contact__icon"><Icon size={19} aria-hidden="true" /></span>
-                  <span className="veyora-contact__label">{label}</span>
-                  <span className="veyora-contact__description">{description}</span>
-                  <span className="veyora-contact__status">
-                    {href ? "Open link" : "Link coming soon"}
-                  </span>
-                </>
-              );
-
-              return href ? (
-                <a
-                  className="veyora-contact__channel"
-                  href={href}
-                  key={label}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel={href.startsWith("http") ? "noreferrer" : undefined}
-                >
-                  {content}
-                </a>
-              ) : (
-                <div className="veyora-contact__channel is-unavailable" key={label}>
-                  {content}
-                </div>
-              );
-            })}
+          <div className="veyora-home-promise__points">
+            <article><Leaf size={20} aria-hidden="true" /><h3>Easy fabrics</h3><p>Comfort-led textures for long, full days.</p></article>
+            <article><Shirt size={20} aria-hidden="true" /><h3>Thoughtful fits</h3><p>Relaxed shapes with room to move.</p></article>
+            <article><Sparkles size={20} aria-hidden="true" /><h3>Made to repeat</h3><p>Versatile favourites, season after season.</p></article>
           </div>
         </section>
       </main>

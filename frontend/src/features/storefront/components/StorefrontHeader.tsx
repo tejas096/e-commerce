@@ -19,14 +19,14 @@ import {
 } from "../utils/guestCart";
 
 const navigation = [
-  { label: "Home", href: "#top" },
-  { label: "Shop", href: "#shop" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#top" },
+  { label: "Shop", href: "/shop" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 interface StorefrontHeaderProps {
-  activePage?: "home" | "shop" | "account" | "wishlist";
+  activePage?: "home" | "shop" | "about" | "contact" | "account" | "wishlist";
 }
 
 export function StorefrontHeader({ activePage = "home" }: StorefrontHeaderProps) {
@@ -60,9 +60,6 @@ export function StorefrontHeader({ activePage = "home" }: StorefrontHeaderProps)
     }
   };
 
-  const navigationHref = (href: string) =>
-    activePage === "home" ? href : `/${href}`;
-
   return (
     <header className="veyora-header">
       <div className="veyora-header__main">
@@ -71,24 +68,15 @@ export function StorefrontHeader({ activePage = "home" }: StorefrontHeaderProps)
         </Link>
 
         <nav className="veyora-nav veyora-nav--desktop" aria-label="Main navigation">
-          {navigation.map((item, index) => (
-            <a
-              key={item.label}
-              className={
-                (activePage === "home" && index === 0) || (activePage === "shop" && index === 1)
-                  ? "is-active"
-                  : undefined
-              }
-              href={navigationHref(item.href)}
-              aria-current={
-                (activePage === "home" && index === 0) || (activePage === "shop" && index === 1)
-                  ? "page"
-                  : undefined
-              }
-            >
-              {item.label}
-            </a>
-          ))}
+          {navigation.map((item) => {
+            const isActive = activePage === item.label.toLowerCase();
+            const className = isActive ? "is-active" : undefined;
+            return (
+              <Link key={item.label} className={className} to={item.href} aria-current={isActive ? "page" : undefined}>
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="veyora-header__actions">
@@ -109,6 +97,11 @@ export function StorefrontHeader({ activePage = "home" }: StorefrontHeaderProps)
                   <Link className="veyora-account-menu__link" to="/account">
                     My account
                   </Link>
+                  {user?.role === "ADMIN" ? (
+                    <Link className="veyora-account-menu__link" to="/admin/products">
+                      Admin products
+                    </Link>
+                  ) : null}
                   <button
                     className="veyora-account-menu__link"
                     type="button"
@@ -180,25 +173,21 @@ export function StorefrontHeader({ activePage = "home" }: StorefrontHeaderProps)
           id="veyora-mobile-navigation"
           aria-label="Main navigation"
         >
-          {navigation.map((item, index) => (
-            <a
-              key={item.label}
-              className={
-                (activePage === "home" && index === 0) || (activePage === "shop" && index === 1)
-                  ? "is-active"
-                  : undefined
-              }
-              href={navigationHref(item.href)}
-              aria-current={
-                (activePage === "home" && index === 0) || (activePage === "shop" && index === 1)
-                  ? "page"
-                  : undefined
-              }
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navigation.map((item) => {
+            const isActive = activePage === item.label.toLowerCase();
+            const className = isActive ? "is-active" : undefined;
+            return (
+              <Link
+                key={item.label}
+                className={className}
+                to={item.href}
+                aria-current={isActive ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
       ) : null}
     </header>

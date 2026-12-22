@@ -1,0 +1,65 @@
+.veyora-info-hero {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  min-height: 570px;
+  background: #f1f0ed;
+}
+.veyora-info-hero__copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 80px clamp(28px, 8vw, 130px); }
+.veyora-info-hero__copy h1,
+.veyora-contact-intro h1 { margin: 0; font: 500 clamp(40px, 5vw, 62px)/1.08 "Manrope", sans-serif; letter-spacing: -.045em; }
+.veyora-info-hero__copy > p:not(.veyora-eyebrow) { max-width: 430px; margin: 22px 0 0; color: #5e5e5e; font-size: 14px; line-height: 1.8; }
+.veyora-info-hero__copy .veyora-button { margin-top: 28px; }
+.veyora-info-hero__image-wrap { min-height: 570px; overflow: hidden; background: #ddd8d0; }
+.veyora-info-hero__image-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.veyora-story { max-width: 790px; margin: 0 auto; padding: 100px 24px 92px; text-align: center; }
+.veyora-story h2,.veyora-about-cta h2 { margin: 0; font: 500 clamp(30px, 4vw, 44px)/1.17 "Manrope", sans-serif; letter-spacing: -.035em; }
+.veyora-story > p:not(.veyora-eyebrow) { margin: 22px auto 0; max-width: 690px; color: #5e5e5e; font-size: 14px; line-height: 1.85; }
+.veyora-values { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; padding: 1px max(24px,calc((100% - 1440px)/2)); background: #e5e5e5; }
+.veyora-values article { min-height: 235px; padding: 29px clamp(20px,3vw,42px); background: #f7f7f7; }
+.veyora-values article > span { display: block; margin-bottom: 25px; color: #8b6b4a; font-size: 10px; letter-spacing: .12em; }
+.veyora-values article > svg { color: #8b6b4a; }
+.veyora-values h2 { margin: 15px 0 8px; font: 500 21px/1.25 "Manrope",sans-serif; }
+.veyora-values p { max-width: 310px; margin: 0; color: #5e5e5e; font-size: 12px; line-height: 1.7; }
+.veyora-about-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 74px max(24px,calc((100% - 1240px)/2)); }
+.veyora-about-cta .veyora-eyebrow { margin-bottom: 10px; }
+.veyora-about-cta .veyora-button { flex: 0 0 auto; margin: 0; }
+.veyora-contact-intro { padding: 76px 24px 45px; text-align: center; }
+.veyora-contact-intro .veyora-eyebrow { margin-bottom: 13px; }
+.veyora-contact-intro > p:last-child { max-width: 530px; margin: 16px auto 0; color: #5e5e5e; font-size: 14px; line-height: 1.7; }
+.veyora-contact-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; width: min(100% - 48px, 1180px); margin: 0 auto; padding: 12px 0 78px; }
+.veyora-contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.veyora-contact-card { display: flex; min-height: 190px; flex-direction: column; align-items: flex-start; padding: 21px; border: 1px solid #e5e5e5; background: #fff; transition: border-color 160ms ease, transform 160ms ease; }
+.veyora-contact-card:hover { transform: translateY(-2px); border-color: #8b6b4a; }
+.veyora-contact-card__icon { display: grid; width: 38px; height: 38px; margin-bottom: 17px; place-items: center; background: #f1f0ed; color: #8b6b4a; }
+.veyora-contact-card__label { color: #5e5e5e; font-size: 11px; }
+.veyora-contact-card strong { margin-top: 5px; font-size: 14px; font-weight: 600; }
+.veyora-contact-card small { margin-top: 7px; color: #5e5e5e; font-size: 10px; line-height: 1.5; }
+.veyora-contact-note { padding: 30px; background: #f1f0ed; }
+.veyora-contact-note h2 { margin: 0; font: 500 27px/1.2 "Manrope",sans-serif; letter-spacing: -.025em; }
+.veyora-contact-note > p:not(.veyora-eyebrow) { margin: 14px 0 23px; color: #5e5e5e; font-size: 12px; line-height: 1.75; }
+.veyora-contact-note > div { display: flex; gap: 12px; align-items: flex-start; margin-top: 17px; color: #8b6b4a; }
+.veyora-contact-note > div span { color: #5e5e5e; font-size: 10px; line-height: 1.7; }
+.veyora-contact-note > div strong { color: #171717; font-size: 11px; font-weight: 600; }
+.veyora-contact-bottom { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 22px 24px; border-top: 1px solid #e5e5e5; color: #5e5e5e; }
+.veyora-contact-bottom svg { flex: 0 0 auto; color: #8b6b4a; }
+.veyora-contact-bottom p { margin: 0; font-size: 12px; line-height: 1.6; }
+.veyora-contact-bottom a { color: #8b6b4a; text-decoration: underline !important; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .veyora-info-hero { grid-template-columns: 1fr; }
+  .veyora-info-hero__copy { padding: 58px 22px 48px; }
+  .veyora-info-hero__copy h1,.veyora-contact-intro h1 { font-size: 42px; }
+  .veyora-info-hero__image-wrap { min-height: 330px; max-height: 420px; }
+  .veyora-story { padding: 66px 22px; }
+  .veyora-values { grid-template-columns: 1fr; padding: 1px 16px; }
+  .veyora-values article { min-height: 0; padding: 22px; }
+  .veyora-values article > span { margin-bottom: 13px; }
+  .veyora-values h2 { margin-top: 10px; }
+  .veyora-about-cta { align-items: flex-start; flex-direction: column; padding: 55px 22px; }
+  .veyora-contact-intro { padding: 58px 20px 34px; }
+  .veyora-contact-layout { grid-template-columns: 1fr; gap: 15px; width: calc(100% - 32px); padding-bottom: 45px; }
+  .veyora-contact-cards { grid-template-columns: 1fr; gap: 10px; }
+  .veyora-contact-card { min-height: 155px; padding: 17px; }
+  .veyora-contact-card__icon { margin-bottom: 10px; }
+  .veyora-contact-note { padding: 23px; }
+  .veyora-contact-bottom { align-items: flex-start; justify-content: flex-start; }
+}

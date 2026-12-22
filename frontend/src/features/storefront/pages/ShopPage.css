@@ -1,0 +1,55 @@
+.veyora-shop-page { min-height: 100vh; }
+.veyora-shop-intro {
+  padding: 28px max(24px, calc((100% - 1240px) / 2)) 46px;
+  background: var(--veyora-ivory);
+  animation: veyora-shop-enter 360ms ease both;
+}
+.veyora-shop-breadcrumb { display: flex; align-items: center; gap: 10px; margin-bottom: 34px; color: var(--veyora-muted); font-size: 11px; }
+.veyora-shop-breadcrumb a:hover { color: var(--veyora-terracotta); }
+.veyora-shop-intro .veyora-eyebrow { margin: 0 0 8px; color: var(--veyora-terracotta); font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.veyora-shop-intro h1 { margin: 0; color: var(--veyora-charcoal); font-family: "Manrope", sans-serif; font-size: clamp(36px, 5vw, 52px); font-weight: 600; letter-spacing: -.055em; line-height: 1.1; }
+.veyora-shop-intro__copy { margin: 12px 0 0; color: var(--veyora-muted); font-size: 13px; line-height: 1.65; }
+.veyora-shop-catalog { width: min(100% - 48px, 1440px); min-height: 55vh; margin: 0 auto; padding: 34px 0 88px; animation: veyora-shop-enter 420ms ease both; }
+.veyora-shop-controls { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--veyora-line); }
+.veyora-shop-search { width: min(100%, 310px); min-height: 42px; display: flex; align-items: center; gap: 9px; padding: 0 12px; border: 1px solid var(--veyora-line); background: var(--veyora-white); color: var(--veyora-muted); }
+.veyora-shop-search:focus-within { border-color: var(--veyora-terracotta); }
+.veyora-shop-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--veyora-charcoal); font-family: "Inter", sans-serif; font-size: 11px; }
+.veyora-shop-search input::placeholder { color: var(--veyora-muted); }
+.veyora-shop-search > button { width: 24px; height: 24px; display: grid; flex: 0 0 auto; place-items: center; padding: 0; border: 0; background: transparent; color: var(--veyora-muted); cursor: pointer; }
+.veyora-shop-filters { display: flex; align-items: center; gap: 12px; }
+.veyora-shop-filters label { display: flex; align-items: center; gap: 7px; color: var(--veyora-muted); font-size: 10px; }
+.veyora-shop-filters select { min-height: 38px; max-width: 180px; padding: 0 27px 0 10px; border: 1px solid var(--veyora-line); border-radius: 0; background: var(--veyora-white); color: var(--veyora-charcoal); font-family: "Inter", sans-serif; font-size: 10px; }
+.veyora-shop-results-heading { min-height: 52px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.veyora-shop-results-heading p { margin: 0; color: var(--veyora-muted); font-size: 11px; }
+.veyora-shop-clear-filters { padding: 5px 0; border: 0; background: transparent; color: var(--veyora-terracotta); cursor: pointer; font-size: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.veyora-shop-state { min-height: 290px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 20px; background: var(--veyora-ivory); color: var(--veyora-terracotta); text-align: center; }
+.veyora-shop-state h2 { margin: 16px 0 0; color: var(--veyora-charcoal); font-family: "Manrope", sans-serif; font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
+.veyora-shop-state p { margin: 8px 0 17px; color: var(--veyora-muted); font-size: 12px; line-height: 1.6; }
+.veyora-shop-state button, .veyora-shop-state a { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 13px; border: 1px solid var(--veyora-line); background: var(--veyora-white); color: var(--veyora-charcoal); cursor: pointer; font-size: 11px; }
+.veyora-shop-state button:hover, .veyora-shop-state a:hover { border-color: var(--veyora-terracotta); color: var(--veyora-terracotta); }
+.veyora-shop-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+@keyframes veyora-shop-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 920px) {
+  .veyora-shop-controls { align-items: flex-start; flex-direction: column; }
+  .veyora-shop-search { width: 100%; }
+  .veyora-shop-filters { width: 100%; justify-content: flex-end; }
+}
+
+@media (max-width: 600px) {
+  .veyora-shop-intro { padding: 22px 18px 32px; }
+  .veyora-shop-breadcrumb { margin-bottom: 25px; font-size: 10px; }
+  .veyora-shop-intro h1 { font-size: 36px; }
+  .veyora-shop-intro__copy { max-width: 310px; font-size: 11px; }
+  .veyora-shop-catalog { width: min(100% - 32px, 1440px); padding: 22px 0 58px; }
+  .veyora-shop-filters { display: grid; grid-template-columns: 1fr 1fr; justify-content: stretch; gap: 8px; }
+  .veyora-shop-filters label { min-width: 0; display: grid; gap: 5px; }
+  .veyora-shop-filters label:last-child { grid-column: 1 / -1; }
+  .veyora-shop-filters select { width: 100%; max-width: none; min-height: 40px; }
+  .veyora-shop-results-heading { min-height: 44px; }
+  .veyora-shop-state { min-height: 250px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veyora-shop-page *, .veyora-shop-page *::before, .veyora-shop-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

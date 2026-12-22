@@ -43,11 +43,11 @@ export function LoginPage() {
   const onSubmit = async (values: LoginFormValues) => {
     setServerError(null);
     try {
-      await loginMutation.mutateAsync({
+      const response = await loginMutation.mutateAsync({
         email: values.email,
         password: values.password,
       });
-      navigate("/");
+      navigate(response.data?.role === "ADMIN" ? "/admin/products" : "/");
     } catch (error) {
       const parsed = handleAuthFormError(error, setError, LOGIN_FIELDS);
       setServerError(parsed.message);
